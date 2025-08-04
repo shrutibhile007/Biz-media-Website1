@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz-Media Company</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #ffffff;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background-color: #ffffff;
+            padding: 16px 0;
+            border-bottom: 1px solid #e5e5e5;
+            transition: box-shadow 0.3s ease;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: #000000;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .logo:hover {
+            transform: scale(1.1);
+            color: #667eea;
+        }
+
+        .nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 400;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .nav a:hover {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav a.active {
+            color: #000000;
+            font-weight: 500;
+        }
+
+        .nav a.active::after {
+            content: '•';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 8px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon {
+            font-size: 20px;
+            cursor: pointer;
+            color: #6b7280;
+            transition: all 0.3s ease;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .icon:hover {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        .account {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6b7280;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 6px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .account:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .account-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #d1d5db;
+            transition: all 0.3s ease;
+        }
+
+        .account:hover .account-avatar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: #f3f4f6;
+            padding: 12px 0;
+        }
+
+        .breadcrumb-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: #cccccc;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .breadcrumb a {
+            color: #6b7280;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .breadcrumb a:hover {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .breadcrumb-separator {
+            color: #9ca3af;
+            font-size: 12px;
+        }
+        
+        /* Generic wrapper for all full-width sections */
+        .full-width-section {
+            width: 100%;
+            padding: 80px 0;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            overflow: hidden; /* Important for pseudo-elements */
+        }
+
+        .content-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Sidebar now scrolls with the page */
+        .sidebar {
+            position: absolute;
+            top: 160px; /* Position it below the header */
+            left: 24px;
+            z-index: 900;
+        }
+
+        .contact-icons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #333333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .contact-icon:hover {
+            background-color: #555555;
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .contact-icon:nth-child(1) { background-color: #666666; }
+        .contact-icon:nth-child(2) { background-color: #444444; }
+        .contact-icon:nth-child(3) { background-color: #444444; }
+        .contact-icon:nth-child(4) { background-color: #444444; }
+
+        .contact-icon::before {
+            color: white;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-icon:hover::before {
+            transform: scale(1.2);
+        }
+
+        .contact-icon:nth-child(1)::before { content: '👤'; }
+        .contact-icon:nth-child(2)::before { content: '📍'; }
+        .contact-icon:nth-child(3)::before { content: '📞'; }
+        .contact-icon:nth-child(4)::before { content: '✉️'; }
+
+        /* Company Info Section */
+        .company-info-section {
+            background-color: #f8f9fa;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .company-info {
+            text-align: center;
+            background: transparent;
+            padding: 80px 40px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .company-info:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+
+        .company-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1f2937;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .company-subtitle {
+            font-size: 18px;
+            color: #4b5563;
+            font-weight: 400;
+        }
+
+        .company-subtitle .service {
+            color: #667eea;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .company-subtitle .service:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: scale(1.05);
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Circular Badge between sections */
+        .circular-badge {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+            margin: -60px auto 0;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: 4px solid #ffffff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .circular-badge:hover {
+            transform: scale(1.1);
+            background-color: #444444;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .badge-text {
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .badge-arrow {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .circular-badge:hover .badge-arrow {
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Trending Section */
+        .trending-section {
+            padding-top: 20px;
+            padding-bottom: 80px;
+        }
+        .trending-section .content-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+        .trending-content {
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .trending-badge {
+            background: #fffbeb;
+            color: #f59e0b;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-bottom: 16px;
+            border: 1px solid #fde68a;
+        }
+
+        .trending-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .trending-description {
+            color: #374151;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .book-now-btn {
+            background: #92400e;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .book-now-btn:hover {
+            background: #7c2d12;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(146, 64, 14, 0.3);
+        }
+        
+        .book-now-btn:active {
+            transform: translateY(1px) scale(0.98);
+            box-shadow: 0 4px 10px rgba(146, 64, 14, 0.2);
+        }
+
+        .trending-visual {
+            flex: 1;
+            position: relative;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .trending-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Top Clients Section */
+        .top-clients-section {
+            padding-top: 20px;
+            padding-bottom: 80px;
+        }
+        .top-clients-section .content-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .top-clients-section::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to right, #fde68a 70%, rgba(253, 230, 138, 0));
+            z-index: 0;
+        }
+
+        .client-placeholder-ovals {
+            display: flex;
+            align-items: center;
+            gap: -50px;
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+        }
+
+        .oval-placeholder {
+            width: 160px;
+            height: 280px;
+            background-color: #ffffff;
+            background-image:
+                linear-gradient(45deg, #e9e9e9 25%, transparent 25%),
+                linear-gradient(-45deg, #e9e9e9 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #e9e9e9 75%),
+                linear-gradient(-45deg, transparent 75%, #e9e9e9 75%);
+            background-size: 20px 20px;
+            border-radius: 50%;
+            border: 12px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        /* The following two rules were commented out to align the ovals */
+        /* .oval-placeholder:nth-child(2) { transform: translateY(-20px); } */
+        /* .oval-placeholder:nth-child(3) { transform: translateY(20px); } */
+
+        .top-clients-content {
+            max-width: 400px;
+            flex-grow: 1;
+            padding-left: 50px;
+        }
+
+        .clients-header {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .clients-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1f2937;
+            position: relative;
+            padding-top: 15px;
+            margin-bottom: 12px;
+        }
+
+        .clients-title::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background-color: #000000;
+        }
+
+        .clients-description {
+            color: #374151;
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 100%;
+            margin-left: 0;
+        }
+
+        .client-avatars {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .client-avatar {
+            width: 80px;
+            height: 80px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+                
+        .client-avatar img { display: none; }
+
+        .client-avatar:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* General Section Styles */
+        .section-heading {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        /* Reduce vertical spacing for specific content sections */
+        .blog-section,
+        .youtube-videos-section,
+        .testimonials-section,
+        .our-clients-section {
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+
+        /* Blog Section */
+        .blog-section { background: #ffffff  }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #e5e7eb;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+
+        .blog-card-image {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-card-actual-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .blog-card-content { padding: 20px; }
+        .blog-card-category { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; font-weight: 600; }
+        .blog-card-title { font-size: 18px; font-weight: 700; color: #1f2937; margin-bottom: 12px; line-height: 1.3; }
+        .blog-card-description { font-size: 14px; color: #6b7280; line-height: 1.5; margin-bottom: 20px; }
+        .blog-card-button { background: #92400e; color: white; padding: 8px 16px; border-radius: 20px; border: none; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px; }
+        .blog-card-button:hover { background: #7c2d12; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(146, 64, 14, 0.3); }
+
+        /* YouTube Videos Section */
+        .youtube-videos-section { background:  #ffffff ; }
+        .youtube-videos-section .section-heading { display: flex; align-items: center; gap: 12px; }
+        .youtube-videos-section .section-heading::before { content: "📺"; font-size: 32px; }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card { background: #ffffff; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: all 0.3s ease; border: 1px solid #e5e7eb; position: relative; }
+        .video-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.15); border-color: #ff0000; }
+        .video-link { text-decoration: none; color: inherit; display: block; }
+        .video-thumbnail-container { width: 100%; height: 200px; background-color: #000; position: relative; overflow: hidden; }
+        .video-thumbnail { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+        .video-card:hover .video-thumbnail { transform: scale(1.05); }
+        .play-icon-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 50px; color: rgba(255, 255, 255, 0.8); text-shadow: 0 0 15px rgba(0,0,0,0.5); pointer-events: none; transition: transform 0.3s ease; }
+        .video-card:hover .play-icon-overlay { transform: translate(-50%, -50%) scale(1.2); }
+        .video-content { padding: 20px; }
+        .video-category { font-size: 12px; color: #ff0000; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .video-category::before { content: "▶️"; font-size: 14px; }
+        .video-title { font-size: 18px; font-weight: 700; color: #1f2937; line-height: 1.3; transition: color 0.3s ease; }
+        .video-card:hover .video-title { color: #ff0000; }
+
+        /* Testimonials Section */
+        .testimonials-section { background: #ffffff ; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; }
+        .testimonial-card { background: #ffffff; border-radius: 15px; padding: 25px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); transition: all 0.3s ease; cursor: pointer; border: 1px solid #e5e7eb; position: relative; overflow: hidden; }
+        .testimonial-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-color: #667eea; }
+        .testimonial-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #667eea, #764ba2); transform: scaleX(0); transition: transform 0.3s ease; transform-origin: left; }
+        .testimonial-card:hover::before { transform: scaleX(1); }
+        .testimonial-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .testimonial-avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 18px; transition: all 0.3s ease; border: 3px solid #f0f0f0; }
+        .testimonial-card:hover .testimonial-avatar { transform: scale(1.1); border-color: #667eea; }
+        .testimonial-info { flex: 1; }
+        .testimonial-name { font-size: 16px; font-weight: 600; color: #1f2937; margin-bottom: 4px; transition: color 0.3s ease; }
+        .testimonial-card:hover .testimonial-name { color: #667eea; }
+        .testimonial-company { font-size: 13px; color: #6b7280; font-weight: 500; }
+        .testimonial-content { font-size: 14px; color: #4b5563; line-height: 1.6; margin-bottom: 15px; font-style: italic; position: relative; padding-left: 20px; }
+        .testimonial-content::before { content: '"'; position: absolute; left: 0; top: -5px; font-size: 30px; color: #667eea; font-weight: bold; opacity: 0.5; }
+        .testimonial-rating { display: flex; gap: 4px; align-items: center; }
+        .star { color: #fbbf24; font-size: 16px; transition: all 0.3s ease; }
+        .testimonial-card:hover .star { transform: scale(1.1); filter: drop-shadow(0 2px 4px rgba(251, 191, 36, 0.3)); }
+
+        /* Influencer Profiles Section */
+        .influencer-profiles-section {
+            background: #ffffff;
+            padding-top: 20px;
+            padding-bottom: 80px; 
+        }
+        
+        .influencer-profiles .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .influencer-profiles h2 { color: #000000; font-size: 28px; cursor: pointer; transition: color 0.3s ease, transform 0.3s ease; margin: 0; }
+        .influencer-profiles h2:hover { color: #667eea; transform: translateY(-2px); }
+        .view-all-link { color: #667eea; text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+        .view-all-link:hover { text-decoration: underline; transform: translateY(-2px); }
+        .influencer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+        .influencer-item { flex: 1; text-align: center; }
+
+        /* MODIFICATION: Added link wrapper style */
+        .influencer-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .influencer-card { background: white; border-radius: 12px; padding: 24px 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: all 0.3s ease; border: 1px solid #f0f0f0; cursor: pointer; }
+        .influencer-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-color: #667eea; }
+        .influencer-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 0 auto 16px; border: 3px solid #f8f9fa; transition: all 0.3s ease; }
+        .influencer-card:hover .influencer-avatar { transform: scale(1.1) rotate(5deg); }
+        .influencer-name { font-size: 18px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; transition: all 0.3s ease; }
+        .influencer-card:hover .influencer-name { color: #667eea; }
+        .influencer-category { font-size: 14px; color: #6b7280; margin-bottom: 16px; font-weight: 400; }
+        .influencer-stats { display: flex; flex-direction: column; gap: 6px; }
+        .stat { font-size: 12px; color: #9ca3af; background: #f8f9fa; padding: 4px 8px; border-radius: 6px; font-weight: 500; transition: all 0.3s ease; }
+        .influencer-card:hover .stat { background: #667eea; color: white; transform: scale(1.05); }
+        
+        /* Our Clients Section */
+        .our-clients-section { background: #ffffff ; }
+        .clients-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; }
+        .client-block { height: 100px; background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; transition: all 0.3s ease; cursor: pointer; background-image: linear-gradient(45deg, #f0f0f0 25%, transparent 25%), linear-gradient(-45deg, #f0f0f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #f0f0f0 75%), linear-gradient(-45deg, transparent 75%, #f0f0f0 75%); background-size: 20px 20px; }
+        .client-block:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); border-color: #d1d5db; }
+        
+        /* Notification styles */
+        .notification { position: fixed; top: 100px; right: 30px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 16px 20px; border-radius: 10px; box-shadow: 0 8px 25px rgba(0,0,0,0.3); z-index: 1000; transform: translateX(400px); transition: transform 0.3s ease; max-width: 300px; font-size: 14px; }
+        .notification.show { transform: translateX(0); }
+        
+        /* Footer */
+        .site-footer { background: #c8c6c6; color: #000000; padding: 50px 0 0; font-size: 15px; }
+        .footer-content { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-column h3 { color: #000000; font-size: 18px; font-weight: 700; margin-bottom: 20px; position: relative; }
+        .footer-column p { line-height: 1.7; }
+        .footer-column ul { list-style: none; padding: 0; margin: 0; }
+        .footer-column ul li { margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+        .footer-column ul li span { color: #000000; }
+        .footer-column ul a { color: #000000; text-decoration: none; transition: all 0.3s ease; }
+        .footer-column ul a:hover { color: #000000; text-decoration: underline; }
+        .footer-bottom-bar { text-align: center; padding: 20px 24px; margin-top: 40px; border-top: 1px solid #dddddd; font-size: 13px; color: #4b5563; }
+        .footer-bottom-bar p { margin: 0; }
+        
+        /* Scroll Indicator */
+        .scroll-up { position: fixed; right: 20px; bottom: 20px; background-color: #222222; color: #ffffff; border-radius: 50%; width: 44px; height: 44px; font-size: 20px; cursor: pointer; border: 1px solid #444444; transition: all 0.3s ease; z-index: 1000; opacity: 0; visibility: hidden; display: flex; align-items: center; justify-content: center; }
+        .scroll-up.show { opacity: 1; visibility: visible; }
+        .scroll-up:hover { background-color: #333333; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.3); }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .sidebar { display: none; }
+            .header-content, .content-wrapper { padding-left: 20px; padding-right: 20px; }
+            .company-title { font-size: 36px; }
+            .nav { position: static; transform: none; justify-content: center; flex-wrap: wrap; order: 3; width: 100%; padding-top: 10px; }
+            .header-content { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+            .logo { flex-grow: 0; }
+            .header-right { flex-grow: 0; }
+            .trending-section .content-wrapper { flex-direction: column; text-align: center; gap: 30px; }
+            .top-clients-section .content-wrapper { flex-direction: column; text-align: center; gap: 30px; }
+            .top-clients-content { padding-left: 0; }
+            .clients-header { text-align: center; }
+            .clients-title::before { left: 50%; transform: translateX(-50%); }
+            .influencer-row { flex-direction: column; gap: 20px; }
+            .blog-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 16px; }
+            .logo, .header-right { flex: none; }
+            .nav { gap: 16px; }
+            .nav a { font-size: 12px; padding: 6px 8px; }
+            .blog-grid, .videos-grid, .testimonials-grid, .clients-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .footer-column ul li { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo" onclick="logoClick()">Biz-Media</div>
+            <nav class="nav">
+                <a href="#" class="active" onclick="navClick('Home')">Home</a>
+                <a href="#" onclick="navClick('About Us')">About Us</a>
+                <a href="#" onclick="navClick('Readings')">Readings</a>
+                <a href="#" onclick="navClick('Contact Us')">Contact Us</a>
+            </nav>
+            <div class="header-right">
+                <div class="header-icons">
+                    <span class="icon" onclick="iconClick('Search')">🔍</span>
+                    <span class="icon" onclick="iconClick('Notifications')">🔔</span>
+                    <span class="icon" onclick="iconClick('Mail')">📧</span>
+                </div>
+                <a href="LoginPage.html" class="account">
+                    <div class="account-avatar"></div>
+                    <span>Account</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="breadcrumb-content">
+            <a href="#" onclick="breadcrumbClick('Home')">Home</a>
+            <span class="breadcrumb-separator">•</span>
+            <a href="#" onclick="breadcrumbClick('About Us')">About Us</a>
+            <span class="breadcrumb-separator">•</span>
+            <a href="#" onclick="breadcrumbClick('Readings')">Readings</a>
+            <span class="breadcrumb-separator">•</span>
+            <a href="#" onclick="breadcrumbClick('Contact Us')">Contact Us</a>
+        </div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="contact-icons">
+            <div class="contact-icon" onclick="contactClick('Profile')" title="Profile"></div>
+            <div class="contact-icon" onclick="contactClick('Location')" title="Location"></div>
+            <div class="contact-icon" onclick="contactClick('Phone')" title="Phone"></div>
+            <div class="contact-icon" onclick="contactClick('Email')" title="Email"></div>
+        </div>
+    </aside>
+
+    <section class="full-width-section company-info-section">
+        <div class="content-wrapper">
+             <div class="company-info animate-on-scroll">
+                 <h1 class="company-title">Biz-Media Company</h1>
+                 <p class="company-subtitle">We provide <span class="service" onclick="serviceClick(event)">Jio Hotstar Advertising</span></p>
+             </div>
+        </div>
+    </section>
+
+    <div class="circular-badge" onclick="badgeClick()">
+        <div class="badge-text">Go Get Your<br>Boss</div>
+        <div class="badge-arrow">↓</div>
+    </div>
+
+    <section class="full-width-section influencer-profiles-section">
+        <div class="content-wrapper">
+            <div class="influencer-profiles animate-on-scroll">
+                <div class="section-header">
+                    <h2 onclick="influencerProfilesHeadingClick()">Influencer Profiles</h2>
+                    <a href="InfluencerPage.html" class="view-all-link">View All →</a>
+                </div>
+                <div class="influencer-row">
+                    <div class="influencer-item">
+                        <a href="https://www.instagram.com/sanskarkhemani/" target="_blank" rel="noopener noreferrer" class="influencer-link">
+                            <div class="influencer-card">
+                                <div class="influencer-avatar" style="background-image: url('images/sanskarkhemani.jpg'); background-size: cover; background-position: center;"></div>
+                                <h3 class="influencer-name">Sanskar Khemani (@sanskarkhemani)</h3>
+                                <p class="influencer-category"> Food / Lifestyle </p>
+                                <div class="influencer-stats"><span class="stat">95.8K+ followers</span><span class="stat">4.4% engagement</span></div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="influencer-item">
+                        <a href="https://www.instagram.com/nagpur_cha_shinchan/" target="_blank" rel="noopener noreferrer" class="influencer-link">
+                            <div class="influencer-card">
+                                 <div class="influencer-avatar" style="background-image: url('images/HarshaL\ ChandekaR.jpg'); background-size: cover; background-position: center;"></div>
+                                <h3 class="influencer-name">HarshaL ChandekaR (nagpur_cha_shinchan)</h3>
+                                <p class="influencer-category">Comedy </p>
+                                <div class="influencer-stats"><span class="stat">140K+ followers</span><span class="stat">3.2% engagement</span></div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="influencer-item">
+                        <a href="https://www.instagram.com/bingelife/" target="_blank" rel="noopener noreferrer" class="influencer-link">
+                            <div class="influencer-card">
+                                <div class="influencer-avatar" style="background-image: url('images/bingelife.jpg'); background-size: cover; background-position: center;"></div>
+                                <h3 class="influencer-name">Pratiksha Jaiswal (@bingelife)</h3>
+                                <p class="influencer-category">Blogger</p>
+                                <div class="influencer-stats"><span class="stat">149K+ followers</span><span class="stat">3.1% engagement</span></div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="influencer-item">
+                        <a href="https://www.instagram.com/ruchika_asatkar/" target="_blank" rel="noopener noreferrer" class="influencer-link">
+                            <div class="influencer-card">
+                                 <div class="influencer-avatar" style="background-image: url('images/ruchika_asatkar.jpg'); background-size: cover; background-position: center;"></div>
+                                <h3 class="influencer-name">Ruchika Asatkar (@ruchika_asatkar)</h3>
+                                <p class="influencer-category"> Food / travel </p>
+                                <div class="influencer-stats"><span class="stat">291K+ followers</span><span class="stat">3.5% engagement</span></div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="influencer-item">
+                       <a href="https://www.instagram.com/angelpeterr_/" target="_blank" rel="noopener noreferrer" class="influencer-link">
+                            <div class="influencer-card">
+                                <div class="influencer-avatar" style="background-image: url('images/angelpeterr.jpg'); background-size: cover; background-position: center;"></div>
+                                <h3 class="influencer-name">Angle Peter (angelpeterr_)</h3>
+                                <p class="influencer-category"> Dancer / fashion Blogger</p>
+                                <div class="influencer-stats"><span class="stat">166+ followers</span><span class="stat">7.5% engagement</span></div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="full-width-section trending-section animate-on-scroll">
+        <div class="content-wrapper">
+            <div class="trending-content">
+                <div class="trending-badge">Most Loved Platform</div>
+                <h2 class="trending-title">Trending Today</h2>
+                <p class="trending-description">Lorem ipsum dolor sit amet, Nagpur's top choice for media solutions. Tempus ut placerat faucibus habitasse. Ornare faucibus aliquet auctor consectetur mattis egestas sagittis. Nulla elementum amet euismod a vel quis sit. Id fermentum malesuada diam elementum at amet scelerisque. Vitae mattis mi interdum tempor.</p>
+                <button class="book-now-btn" onclick="bookNowClick()">Book Now</button>
+            </div>
+            <div class="trending-visual">
+                <img src="bizmedia image.jpg" alt="Biz-Media Trending Image" class="trending-image">
+            </div>
+        </div>
+    </section>
+
+    <section class="full-width-section top-clients-section animate-on-scroll">
+        <div class="content-wrapper">
+            <div class="client-placeholder-ovals">
+                <div class="oval-placeholder"></div>
+                <div class="oval-placeholder"></div>
+                <div class="oval-placeholder"></div>
+            </div>
+            <div class="top-clients-content">
+                <div class="clients-header">
+                    <h2 class="clients-title">Top Clients</h2>
+                    <p class="clients-description">Serving the best brands in Nagpur and beyond. Faucibus in libero risus semper.</p>
+                </div>
+                <div class="client-avatars">
+                    <div class="client-avatar" onclick="clientAvatarClick(1)"></div>
+                    <div class="client-avatar" onclick="clientAvatarClick(2)"></div>
+                    <div class="client-avatar" onclick="clientAvatarClick(3)"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="full-width-section blog-section animate-on-scroll">
+        <div class="content-wrapper">
+            <h2 class="section-heading">Popular Blog Posts</h2>
+            <div class="blog-grid">
+                 <div class="blog-card" onclick="blogCardClick('Google Ads', 'popular')"><div class="blog-card-image"><img src="bizmedia image.jpg" alt="Blog Post Image" class="blog-card-actual-image"></div><div class="blog-card-content"><div class="blog-card-category">Digital Marketing</div><h3 class="blog-card-title">Google Ads</h3><p class="blog-card-description">Lorem ipsum dolor sit amet consectetur. Tempus ut placerat faucibus habitasse. Ornare faucibus aliquet auctor consectetur mattis egestas sagittis...</p><button class="blog-card-button" onclick="event.stopPropagation(); readMoreClick('Google Ads', 'popular')">Read More</button></div></div>
+                 <div class="blog-card" onclick="blogCardClick('Google Ads Strategy', 'popular')"><div class="blog-card-image"><img src="bizmedia image.jpg" alt="Blog Post Image" class="blog-card-actual-image"></div><div class="blog-card-content"><div class="blog-card-category">Strategy</div><h3 class="blog-card-title">Google Ads</h3><p class="blog-card-description">Lorem ipsum dolor sit amet consectetur. Tempus ut placerat faucibus habitasse. Ornare faucibus aliquet auctor consectetur mattis egestas sagittis...</p><button class="blog-card-button" onclick="event.stopPropagation(); readMoreClick('Google Ads Strategy', 'popular')">Read More</button></div></div>
+                 <div class="blog-card" onclick="blogCardClick('Google Ads Optimization', 'popular')"><div class="blog-card-image"><img src="bizmedia image.jpg" alt="Blog Post Image" class="blog-card-actual-image"></div><div class="blog-card-content"><div class="blog-card-category">Optimization</div><h3 class="blog-card-title">Google Ads</h3><p class="blog-card-description">Lorem ipsum dolor sit amet consectetur. Tempus ut placerat faucibus habitasse. Ornare faucibus aliquet auctor consectetur mattis egestas sagittis...</p><button class="blog-card-button" onclick="event.stopPropagation(); readMoreClick('Google Ads Optimization', 'popular')">Read More</button></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="full-width-section blog-section animate-on-scroll" style="background:#ffffff ;">
+        <div class="content-wrapper">
+            <h2 class="section-heading">Latest Addition</h2>
+            <div class="blog-grid">
+                <div class="blog-card" onclick="blogCardClick('Advanced Google Ads', 'latest')"><div class="blog-card-image"><img src="bizmedia image.jpg" alt="Latest Post Image" class="blog-card-actual-image"></div><div class="blog-card-content"><div class="blog-card-category">Advanced</div><h3 class="blog-card-title">Google Ads</h3><p class="blog-card-description">Lorem ipsum dolor sit amet consectetur. Tempus ut placerat faucibus habitasse. Ornare faucibus aliquet auctor consectetur mattis egestas sagittis...</p><button class="blog-card-button" onclick="event.stopPropagation(); readMoreClick('Advanced Google Ads', 'latest')">Read More</button></div></div>
+                 <div class="blog-card" onclick="blogCardClick('Google Ads Analytics', 'latest')"><div class="blog-card-image"><img src="bizmedia image.jpg" alt="Latest Post Image" class="blog-card-actual-image"></div><div class="blog-card-content"><div class="blog-card-category">Analytics</div><h3 class="blog-card-title">Google Ads</h3><p class="blog-card-description">Lorem ipsum dolor sit amet consectetur. Tempus ut placerat faucibus habitasse. Ornare faucibus aliquet auctor consectetur mattis egestas sagittis...</p><button class="blog-card-button" onclick="event.stopPropagation(); readMoreClick('Google Ads Analytics', 'latest')">Read More</button></div></div>
+                 <div class="blog-card" onclick="blogCardClick('Google Ads Automation', 'latest')"><div class="blog-card-image"><img src="bizmedia image.jpg" alt="Latest Post Image" class="blog-card-actual-image"></div><div class="blog-card-content"><div class="blog-card-category">Automation</div><h3 class="blog-card-title">Google Ads</h3><p class="blog-card-description">Lorem ipsum dolor sit amet consectetur. Tempus ut placerat faucibus habitasse. Ornare faucibus aliquet auctor consectetur mattis egestas sagittis...</p><button class="blog-card-button" onclick="event.stopPropagation(); readMoreClick('Google Ads Automation', 'latest')">Read More</button></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="full-width-section youtube-videos-section animate-on-scroll">
+        <div class="content-wrapper">
+             <h2 class="section-heading">Featured YouTube Videos</h2>
+             <div class="videos-grid">
+                 <div class="video-card"><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" class="video-link"><div class="video-thumbnail-container"><img src="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="Digital Marketing Mastery" class="video-thumbnail" onerror="handleImageError(this)"><div class="play-icon-overlay">▶</div></div><div class="video-content"><div class="video-category">Tutorial</div><h3 class="video-title">Digital Marketing Mastery</h3></div></a></div>
+                 <div class="video-card"><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" class="video-link"><div class="video-thumbnail-container"><img src="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="Google Ads Advanced Tips" class="video-thumbnail" onerror="handleImageError(this)"><div class="play-icon-overlay">▶</div></div><div class="video-content"><div class="video-category">Advanced</div><h3 class="video-title">Google Ads Advanced Tips</h3></div></a></div>
+                 <div class="video-card"><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" class="video-link"><div class="video-thumbnail-container"><img src="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="Social Media Strategy 2025" class="video-thumbnail" onerror="handleImageError(this)"><div class="play-icon-overlay">▶</div></div><div class="video-content"><div class="video-category">Strategy</div><h3 class="video-title">Social Media Strategy 2025</h3></div></a></div>
+             </div>
+        </div>
+    </section>
+
+    <section class="full-width-section testimonials-section animate-on-scroll">
+        <div class="content-wrapper">
+             <h2 class="section-heading">Testimonials/ Reviews</h2>
+             <div class="testimonials-grid">
+                <div class="testimonial-card" onclick="testimonialClick('Courtney Henry')"><div class="testimonial-header"><div class="testimonial-avatar">CH</div><div class="testimonial-info"><div class="testimonial-name">Courtney Henry</div><div class="testimonial-company">Tech Innovations Inc.</div></div></div><div class="testimonial-content">"Biz-Media transformed our outreach in Nagpur. Their strategies are top-notch and delivered results beyond our expectations."</div><div class="testimonial-rating"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div></div>
+                <div class="testimonial-card" onclick="testimonialClick('Aarav Patel')"><div class="testimonial-header"><div class="testimonial-avatar">AP</div><div class="testimonial-info"><div class="testimonial-name">Aarav Patel</div><div class="testimonial-company">Nagpur Eateries Co.</div></div></div><div class="testimonial-content">"Exceptional service and deep local market understanding. They are the go-to digital marketing agency in Nagpur."</div><div class="testimonial-rating"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div></div>
+                <div class="testimonial-card" onclick="testimonialClick('Priya Singh')"><div class="testimonial-header"><div class="testimonial-avatar">PS</div><div class="testimonial-info"><div class="testimonial-name">Priya Singh</div><div class="testimonial-company">Creative Studios Ltd.</div></div></div><div class="testimonial-content">"The team is professional, responsive, and incredibly creative. They helped us connect with the youth of Maharashtra effectively."</div><div class="testimonial-rating"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div></div>
+             </div>
+        </div>
+    </section>
+
+    <section class="full-width-section blog-section animate-on-scroll">
+        <div class="content-wrapper">
+            <h2 class="section-heading">Coming Soon</h2>
+            <div class="blog-grid">
+                <div class="blog-card" onclick="comingSoonClick('New Service Launch')"><div class="blog-card-image"><img src="bizmedia image.jpg" alt="Coming Soon Image" class="blog-card-actual-image"></div><div class="blog-card-content"><div class="blog-card-category">Announcements</div><h3 class="blog-card-title">New Service Launch</h3><p class="blog-card-description">We are working on something exciting! Stay tuned for the launch of our new innovative service.</p><button class="blog-card-button" disabled style="cursor: not-allowed; background-color: #9ca3af;">Coming Soon</button></div></div>
+                 <div class="blog-card" onclick="comingSoonClick('Case Studies')"><div class="blog-card-image"><img src="bizmedia image.jpg" alt="Coming Soon Image" class="blog-card-actual-image"></div><div class="blog-card-content"><div class="blog-card-category">Insights</div><h3 class="blog-card-title">In-depth Case Studies</h3><p class="blog-card-description">Discover the success stories of our clients and learn from our detailed case studies.</p><button class="blog-card-button" disabled style="cursor: not-allowed; background-color: #9ca3af;">Coming Soon</button></div></div>
+                 <div class="blog-card" onclick="comingSoonClick('Webinar Series')"><div class="blog-card-image"><img src="bizmedia image.jpg" alt="Coming Soon Image" class="blog-card-actual-image"></div><div class="blog-card-content"><div class="blog-card-category">Events</div><h3 class="blog-card-title">Exclusive Webinar Series</h3><p class="blog-card-description">Join our industry experts in a series of webinars covering the latest trends in digital marketing.</p><button class="blog-card-button" disabled style="cursor: not-allowed; background-color: #9ca3af;">Coming Soon</button></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="full-width-section our-clients-section animate-on-scroll">
+        <div class="content-wrapper">
+            <h2 class="section-heading">Our Clients</h2>
+            <div class="clients-grid">
+                <div class="client-block" onclick="clientBlockClick(1)"></div> <div class="client-block" onclick="clientBlockClick(2)"></div> <div class="client-block" onclick="clientBlockClick(3)"></div> <div class="client-block" onclick="clientBlockClick(4)"></div> <div class="client-block" onclick="clientBlockClick(5)"></div> <div class="client-block" onclick="clientBlockClick(6)"></div> <div class="client-block" onclick="clientBlockClick(7)"></div> <div class="client-block" onclick="clientBlockClick(8)"></div> <div class="client-block" onclick="clientBlockClick(9)"></div> <div class="client-block" onclick="clientBlockClick(10)"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Biz-Media</h3>
+                <p>Amplify Your Brand on Social Media</p>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><span>📧</span> <a href="mailto:Kaushal@bizleap.in">Kaushal@bizleap.in</a></li>
+                    <li><span>📞</span> <a href="tel:+918128121004">+91 81-28121004</a></li>
+                    <li><span>📍</span> Nagpur, India</li>
+                    <p>📷 <a href="https://www.instagram.com/bizleap.in/" target="_blank">@bizleap.in</a></p>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Digital Advertising</a></li>
+                    <li><a href="#">Social Media Marketing</a></li>
+                    <li><a href="#">Newspaper Marketing</a></li>
+                    <li><a href="#">SEO & Content</a></li>
+                    <li><a href="#">Influencer Marketing</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Link</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            <p>© 2025 Biz-Media. All rights reserved. | Leading Digital Marketing Agency in Nagpur</p>
+        </div>
+    </footer>
+
+    <button class="scroll-up" onclick="scrollToTop()" title="Scroll to Top">↑</button>
+    <div class="notification"></div>
+
+    <script>
+        // All JavaScript functions remain the same
+        function showNotification(message) {
+            const notification = document.querySelector('.notification');
+            if(!notification) return;
+            // Clear any existing timer
+            if(notification.timer) clearTimeout(notification.timer);
+
+            notification.textContent = message;
+            notification.classList.add('show');
+            notification.timer = setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        function clientBlockClick(clientNumber) { showNotification(`🤝 Client ${clientNumber} logo clicked! More details here.`); }
+        function comingSoonClick(feature) { showNotification(`🚀 ${feature} is coming soon! Stay tuned for updates.`); }
+        function testimonialClick(name) { showNotification(`⭐ ${name}'s testimonial clicked! View full review details.`); }
+        function blogCardClick(title, section) { showNotification(`📝 ${title} from ${section} section clicked! Opening article...`); }
+        function readMoreClick(title, section) { event.stopPropagation(); showNotification(`📖 Reading more about ${title} from ${section} section...`); }
+        function bookNowClick() { showNotification('📅 Book Now clicked! Redirecting to booking page...'); }
+        function clientAvatarClick(avatarNumber) { showNotification(`👤 Client Avatar ${avatarNumber} clicked! View client profile.`); }
+        function logoClick() { showNotification('🏠 Welcome to Biz-Media Company!'); }
+        function navClick(section) { showNotification(`📍 Navigating to ${section} section`); }
+        function iconClick(type) { const messages = {'Search': '🔍 Search functionality activated', 'Notifications': '🔔 No new notifications', 'Mail': '📧 Check your messages'}; showNotification(messages[type]); }
+        function breadcrumbClick(section) { showNotification(`🗂️ Jumping to ${section} section`); }
+        function contactClick(type) { const messages = {'Profile': '👤 Company Profile: Biz-Media', 'Location': '📍 Location: Nagpur, Maharashtra, India', 'Phone': '📞 Phone: +91-8128121004', 'Email': '📧 Email: Kaushal@bizleap.in'}; showNotification(messages[type]); }
+        function serviceClick(event) { event.stopPropagation(); showNotification('🎯 Jio Hotstar Advertising: Reach millions with targeted video campaigns!'); }
+        function badgeClick() { showNotification('🚀 Ready to boost your business? Let\'s get started!'); }
+        function influencerClick(name) { showNotification(`👋 ${name} selected! View profile and collaboration details.`); }
+        function influencerProfilesHeadingClick() { showNotification('🌟 Explore our top influencer profiles!'); }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleImageError(image) {
+            image.onerror = null;
+            image.src = 'https://placehold.co/400x225/000000/ffffff?text=Video+Not+Found';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const clickableElements = document.querySelectorAll('[onclick]');
+            clickableElements.forEach(element => {
+                element.addEventListener('mousedown', function(e) { e.currentTarget.style.transform = 'scale(0.97)'; });
+                element.addEventListener('mouseup', function(e) { e.currentTarget.style.transform = ''; });
+                element.addEventListener('mouseleave', function(e) { e.currentTarget.style.transform = ''; });
+            });
+
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            animatedElements.forEach(el => observer.observe(el));
+
+            const scrollUpButton = document.querySelector('.scroll-up');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollUpButton.classList.add('show');
+                } else {
+                    scrollUpButton.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
